@@ -33,6 +33,19 @@ const MyOrders = () => {
           totalPrice: 200,
           isPaid: false,
         },
+        {
+          _id: "03",
+          createdAt: new Date(),
+          shippingAddress: { city: "Mumbai", country: "India" },
+          orderItems: [
+            {
+              name: "Product 03",
+              image: "https://www.picsum.photos/500/500?random=3",
+            },
+          ],
+          totalPrice: 150,
+          isPaid: false,
+        },
       ];
 
       setOrders(mockOrders);
@@ -44,7 +57,7 @@ const MyOrders = () => {
       <h2 className="text-xl sm:text-2xl font-bold mb-6">My Orders</h2>
       <div className="relative shadow-md md:rounded-lg overflow-hidden">
         <table className="min-w-full text-left text-gray-500">
-          <thead className="bg-gray-100 text-xs uppercase text-gray-700">
+          <thead className="bg-gray-200 text-xs uppercase text-gray-700">
             <tr>
               <th className="py-2 px-4 sm:py-3">Image</th>
               <th className="py-2 px-4 sm:py-3">Order ID</th>
@@ -57,10 +70,12 @@ const MyOrders = () => {
           </thead>
           <tbody>
             {orders.length > 0 ? (
-              orders.map((order) => (
+              orders.map((order, index) => (
                 <tr
                   key={order._id}
-                  className="border-b hover:bg-gray-50 cursor-pointer"
+                  className={`border-b cursor-pointer ${
+                    index % 2 === 0 ? "bg-red-50" : "bg-white"
+                  }`}
                 >
                   <td className="py-2 px-2 sm:py-4 sm:px-4">
                     <img
@@ -89,7 +104,7 @@ const MyOrders = () => {
                   </td>
                   <td className="py-2 px-2 sm:py-4 sm:px-4">
                     <span
-                      className={`${order.isPaid ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"} px-2 py-1 rounded-full text-xs sm:text-sm fonme`}
+                      className={`${order.isPaid ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"} px-2 py-1 rounded-full text-xs sm:text-sm font-medium`}
                     >
                       {order.isPaid ? "Paid" : "Pending"}
                     </span>
