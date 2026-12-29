@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FaFilter } from "react-icons/fa";
 import FilterSidebar from "../components/Products/FilterSidebar";
+import SortOptions from "../components/Products/SortOptions";
 import ProductGrid from "../components/Products/ProductGrid";
 
 const Collections = () => {
@@ -29,8 +30,8 @@ const Collections = () => {
     //add event listener for clicks.
     document.addEventListener("mousedown", handleClickOutside);
 
+    //remove/cleanup the event listener when the component unmounts
     return () => {
-      //remove the event listener when the component unmounts
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
@@ -152,6 +153,9 @@ const Collections = () => {
 
       <div className="grow p-4">
         <h2 className="text-2xl uppercase mb-4">All Collections</h2>
+
+        {/* Sort Options */}
+        <SortOptions />
 
         {/* Product Grid */}
         <ProductGrid products={products} />
